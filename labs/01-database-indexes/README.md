@@ -34,6 +34,8 @@ docker compose up -d          # from the repo root, once (needs .env, see the ro
 
 1. **Connect** to `localhost,14330`, SQL Server authentication, user `sa`, password `MSSQL_SA_PASSWORD` from
    your `.env`. Tick **Trust server certificate** (the local container uses a self-signed one).
+   If the connection fails, use `127.0.0.1,14330` instead: `localhost` can resolve to the IPv6 address `::1`,
+   and Docker may publish the port on IPv4 only.
 2. **Create the data:** open `sql/00-setup.sql` and run it (F5). About 10–30 seconds. The last result set
    shows the tree of `PK_Orders`.
 3. **Each round:** open the script, turn on **Include Actual Execution Plan** (`Ctrl+M`), run the `Start` block,
