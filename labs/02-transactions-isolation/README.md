@@ -1,6 +1,6 @@
 # 02. Transactions and isolation levels
 
-> **Post:** coming soon ·
+> **Post:** [SQL Server Isolation Levels: What Actually Goes Wrong](https://mohamaddoughman.dev/blog/sql-server-isolation-levels) ·
 > **Roadmap:** stage 1, #02 · **Level:** Intermediate
 
 ## Question
