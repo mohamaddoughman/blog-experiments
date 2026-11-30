@@ -29,7 +29,6 @@ docker compose up -d
 
 # 3. Run a lab: each folder's README says exactly what to run and what to watch for
 cd labs/01-database-indexes
-dotnet run
 ```
 
 Stop the containers with `docker compose down` (add `-v` to also delete the data).
