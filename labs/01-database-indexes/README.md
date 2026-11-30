@@ -1,6 +1,6 @@
 # 01. Database indexes and query plans
 
-> **Post:** coming soon ·
+> **Post:** [SQL Server Indexes: 10,527 Reads vs 3](https://mohamaddoughman.dev/blog/sql-server-indexes-query-plans) ·
 > **Roadmap:** stage 1, #01 · **Level:** Foundation
 
 ## Question
