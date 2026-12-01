@@ -12,7 +12,7 @@ the numbers.
 | --- | --- | --- | --- |
 | 01 | [Database indexes and query plans](labs/01-database-indexes) | Why is this query slow, and what does the execution plan say? | [SQL Server Indexes: 10,527 Reads vs 3](https://mohamaddoughman.dev/blog/sql-server-indexes-query-plans) |
 | 02 | [Transactions and isolation levels](labs/02-transactions-isolation) | What can actually go wrong at each isolation level? | [SQL Server Isolation Levels: What Actually Goes Wrong](https://mohamaddoughman.dev/blog/sql-server-isolation-levels) |
-| 03 | [Race conditions: the double booking](labs/03-race-conditions) | Why does "check then insert" sell the same seat twice under load? | Coming soon |
+| 03 | [Race conditions: the double booking](labs/03-race-conditions) | Why does "check then insert" sell the same seat twice under load? | [Race Conditions: 1,000 Customers, One Seat, 16 Winners](https://mohamaddoughman.dev/blog/race-conditions-double-booking) |
 
 Labs follow a learning roadmap: data and concurrency first, then performance, caching, APIs and resilience,
 design and architecture, messaging and distributed systems, and finally case studies of how well-known
