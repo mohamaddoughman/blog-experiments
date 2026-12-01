@@ -99,9 +99,9 @@ run: compare variants with each other, not with these exact numbers.
 
 | Variant | Settings | Customers told "yes" | Median / p95 latency |
 | --- | --- | --- | --- |
-| `naive` | default | **10** | |
-| `naive` | `WINDOW_MS=50` | **119** | |
-| `transaction` | default | **22** | |
+| `naive` | default, 4 runs | **10, 1, 12, 16** | 3 / 7–198 ms |
+| `naive` | `WINDOW_MS=50`, 2 runs | **119, 139** | 3 / 128 ms |
+| `transaction` | default, 2 runs | **22, 19** | 8 / 66 ms |
 | `app-lock` | 1 instance | 1 | 738 / 1,289 ms |
 | `app-lock` | 2 instances, `WINDOW_MS=100` | 1, then **2** on the next run | 494 / 983 ms (first run) |
 | `unique-index` | 2 instances, `WINDOW_MS=100` | 1 | 17 / 355 ms |
@@ -110,8 +110,10 @@ run: compare variants with each other, not with these exact numbers.
 
 What the numbers say:
 
-- **Check-then-act loses every time**, plain or in a transaction: 10 and 22 customers for one seat. A wider gap
-  (`WINDOW_MS=50`) makes it worse, 119, because the count is roughly *gap length × arrival rate*.
+- **Check-then-act loses, but not on every run**, plain or in a transaction: 1 to 16 customers for one seat
+  with the same code. One `naive` run came out correct by luck: a race test that passes once proves nothing.
+  A wider gap (`WINDOW_MS=50`) makes it much worse, 119–139, because the count is roughly *gap length ×
+  arrival rate*.
 - **The read-modify-write version hides it.** 21 customers were told "yes", but the table shows one owner: the
   other 20 were overwritten without a trace.
 - **An in-process lock is correct on one instance, and slow:** every customer queues behind one door, so the
