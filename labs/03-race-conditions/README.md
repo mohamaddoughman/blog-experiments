@@ -1,6 +1,6 @@
 # 03. Race conditions: the double booking
 
-> **Post:** coming soon ·
+> **Post:** [Race Conditions: 1,000 Customers, One Seat, 16 Winners](https://mohamaddoughman.dev/blog/race-conditions-double-booking) ·
 > **Roadmap:** stage 1, #03 · **Level:** Foundation
 
 ## Question
