@@ -90,19 +90,29 @@ k6 options (`-e NAME=value`): `WORK_MS` (default 50), `LOCK_TTL_MS` (10000), `PO
 
 ## Results
 
-Measured on my machine (CPU, RAM, OS, date). The broken variant gives a different count on every run: compare
-variants with each other, not with these exact numbers.
+Measured on my machine (Intel i7-14700HX, 32 GB RAM, Windows 11, SQL Server and Redis in Docker Desktop,
+Dec 13, 2026), one run each. The broken variant gives a different count on every run: compare variants with each
+other, not with these exact numbers.
 
 | Variant | Settings | Customers told "yes" | Median / p95 latency |
 | --- | --- | --- | --- |
-| `no-lock` | default | | |
-| `db-updlock` | default | | |
-| `optimistic` | default | | |
-| `redis-lock` | default | | |
-| `conditional-update` | default | | |
-| locks | 2 instances | | |
-| `redis-lock` | `LOCK_TTL_MS=20` | | |
-| `redis-lock` | `POLL_MS=1` | | |
+| `no-lock` | default | 41 | 62 / 628 ms |
+| `db-updlock` | default | 1 | 1,075 / 1,508 ms |
+| `optimistic` | default | 1 | 14 / 165 ms |
+| `redis-lock` | default | 1 | 6,404 / 13,298 ms |
+| `conditional-update` | default | 1 | 3 / 12 ms |
+| `no-lock` | 2 instances | 65 | 259 / 526 ms |
+| `db-updlock` | 2 instances | 1 | 846 / 1,387 ms |
+| `optimistic` | 2 instances | 1 | 4 / 214 ms |
+| `redis-lock` | 2 instances | 1 | 6,361 / 13,263 ms |
+| `conditional-update` | 2 instances | 1 | 3 / 13 ms |
+| `redis-lock` | `LOCK_TTL_MS=20` | 4 | 6,191 / 13,137 ms |
+| `redis-lock` | `POLL_MS=1` | 1 | 3,215 / 7,977 ms |
+| `no-lock` | `WORK_MS=0` | 26 | 3 / 109 ms |
+| `db-updlock` | `WORK_MS=0` | 1 | 585 / 1,006 ms |
+| `optimistic` | `WORK_MS=0` | 1 | 3 / 8 ms |
+| `redis-lock` | `WORK_MS=0` | 1 | 5,983 / 12,939 ms |
+| `db-updlock` | `WORK_MS=500` | 1 | 984 / 1,427 ms |
 
 ## Learn more
 
