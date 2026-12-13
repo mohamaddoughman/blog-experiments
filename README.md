@@ -15,9 +15,9 @@ the numbers.
 | 03 | [Race conditions: the double booking](labs/03-race-conditions) | Why does "check then insert" sell the same seat twice under load? | [Race Conditions: 1,000 Customers, One Seat, 16 Winners](https://mohamaddoughman.dev/blog/race-conditions-double-booking) |
 | 04 | [Redis lock vs DB lock](labs/04-redis-vs-db-lock) | Which lock books one seat exactly once under 1,000 concurrent requests, and what does each cost? | [Redis Lock vs DB Lock: 1,000 Requests, One Seat](https://mohamaddoughman.dev/blog/redis-lock-vs-db-lock) |
 
-Labs follow a learning roadmap: data and concurrency first, then performance, caching, APIs and resilience,
-design and architecture, messaging and distributed systems, and finally case studies of how well-known
-companies built their systems.
+Labs follow a learning roadmap: data and concurrency first, then containers, messaging, architecture,
+Kubernetes, resilience and observability, caching and patterns, APIs and security, distributed systems, and
+finally case studies of how well-known companies built their systems.
 
 ## Run a lab
 
